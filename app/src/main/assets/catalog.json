@@ -344,12 +344,12 @@
       {
         "id": "TTModeGoveeDeviceOn",
         "title": "Turn on",
-        "icon": "hue_on"
+        "icon": "electrical_connected"
       },
       {
         "id": "TTModeGoveeDeviceOff",
         "title": "Turn off",
-        "icon": "hue_off"
+        "icon": "electrical_disconnected"
       },
       {
         "id": "TTModeGoveeDeviceToggle",
@@ -359,12 +359,12 @@
       {
         "id": "TTModeGoveeBrightnessUp",
         "title": "Brightness up",
-        "icon": "hue_brightness"
+        "icon": "hue_brightness_up"
       },
       {
         "id": "TTModeGoveeBrightnessDown",
         "title": "Brightness down",
-        "icon": "hue_brightness"
+        "icon": "hue_brightness_down"
       }
     ],
     "defaults": [
