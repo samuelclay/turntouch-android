@@ -6,6 +6,12 @@
     "app/src/main/java/com/turntouch/android/MainActivity.kt",
     "app/src/main/java/com/turntouch/android/SettingsScreen.kt"
   ],
+  "1 minute": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
+  ],
+  "1 second": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
+  ],
   "12 actions": [
     "app/src/main/java/com/turntouch/android/SettingsScreen.kt"
   ],
@@ -94,7 +100,8 @@
   "Back": [
     "app/src/main/java/com/turntouch/android/ConnectionScreen.kt",
     "app/src/main/java/com/turntouch/android/MainActivity.kt",
-    "app/src/main/java/com/turntouch/android/OfflineDemo.kt"
+    "app/src/main/java/com/turntouch/android/OfflineDemo.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ],
   "Battery unavailable": [
     "app/src/main/java/com/turntouch/android/RemoteStatusBar.kt"
@@ -129,6 +136,12 @@
   "Brightness up": [
     "catalog: TTModeGoveeBrightnessUp"
   ],
+  "Built-in effect": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
+  ],
+  "Built-in effect {0}": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
+  ],
   "Button mode": [
     "app/src/main/java/com/turntouch/android/SettingsScreen.kt"
   ],
@@ -144,7 +157,8 @@
     "app/src/main/java/com/turntouch/android/MainActivity.kt",
     "app/src/main/java/com/turntouch/android/MainActivity.kt",
     "app/src/main/java/com/turntouch/android/RemotePairingScreen.kt",
-    "app/src/main/java/com/turntouch/android/RemoteStatusBar.kt"
+    "app/src/main/java/com/turntouch/android/RemoteStatusBar.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ],
   "Change": [
     "app/src/main/java/com/turntouch/android/MainActivity.kt",
@@ -153,8 +167,14 @@
   "Change action {0}": [
     "app/src/main/java/com/turntouch/android/MainActivity.kt"
   ],
+  "Checking...": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
   "Child’s pose": [
     "app/src/main/java/com/turntouch/android/NativeScreens.kt"
+  ],
+  "Choose a Twinkly action": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
   ],
   "Choose a button to assign your lights and scenes.": [
     "app/src/main/java/com/turntouch/android/ConnectionScreen.kt"
@@ -182,7 +202,8 @@
     "app/src/main/java/com/turntouch/android/MainActivity.kt"
   ],
   "Choose effect": [
-    "app/src/main/java/com/turntouch/android/BindingOptions.kt"
+    "app/src/main/java/com/turntouch/android/BindingOptions.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ],
   "Choose legacy or KLAP. KLAP devices use the TP-Link account you used to set them up.": [
     "app/src/main/java/com/turntouch/android/ConnectionScreen.kt"
@@ -331,6 +352,12 @@
   "DOUBLE TAP": [
     "app/src/main/java/com/turntouch/android/MainActivity.kt"
   ],
+  "Delete": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
+  "Delete {0}": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
   "Device IP address": [
     "app/src/main/java/com/turntouch/android/MainActivity.kt"
   ],
@@ -375,19 +402,26 @@
     "app/src/main/java/com/turntouch/android/NativeScreens.kt",
     "app/src/main/java/com/turntouch/android/OfflineDemo.kt",
     "app/src/main/java/com/turntouch/android/RemotePairingScreen.kt",
-    "app/src/main/java/com/turntouch/android/SettingsScreen.kt"
+    "app/src/main/java/com/turntouch/android/SettingsScreen.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ],
   "Double tap": [
     "Application-owned status or selector label; translated only at rendering, never in state comparisons.",
     "app/src/main/java/com/turntouch/android/MainActivity.kt",
     "app/src/main/java/com/turntouch/android/MainActivity.kt",
-    "app/src/main/java/com/turntouch/android/MainActivity.kt"
+    "app/src/main/java/com/turntouch/android/MainActivity.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ],
   "Double tap actions": [
     "app/src/main/java/com/turntouch/android/MainActivity.kt"
   ],
   "Downward dog": [
     "app/src/main/java/com/turntouch/android/NativeScreens.kt"
+  ],
+  "Duration": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ],
   "Each button can do multiple actions": [
     "app/src/main/java/com/turntouch/android/RemotePairingScreen.kt"
@@ -401,14 +435,29 @@
   "East": [
     "app/src/main/java/com/turntouch/android/Models.kt"
   ],
+  "Edit": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
   "Edit buttons": [
     "app/src/main/java/com/turntouch/android/OfflineDemo.kt"
+  ],
+  "Edit group": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
+  "Edit {0}": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ],
   "Effect": [
     "Application-owned status or selector label; translated only at rendering, never in state comparisons."
   ],
+  "Effect 2": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
+  ],
   "Effect name": [
     "app/src/main/java/com/turntouch/android/MainActivity.kt"
+  ],
+  "Effects saved on your lights in the Twinkly app appear here.": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ],
   "Enter a Home Assistant address and access token.": [
     "app/src/main/java/com/turntouch/android/HomeAssistantClient.kt"
@@ -451,6 +500,10 @@
   "Find your Nanoleaf": [
     "app/src/main/java/com/turntouch/android/ConnectionScreen.kt"
   ],
+  "Find your Twinkly lights": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
   "Firmware unavailable": [
     "app/src/main/java/com/turntouch/android/RemoteStatusBar.kt"
   ],
@@ -467,10 +520,15 @@
     "app/src/main/java/com/turntouch/android/OfflineDemo.kt"
   ],
   "Forget": [
-    "app/src/main/java/com/turntouch/android/MainActivity.kt"
+    "Button that removes a saved light from Turn Touch until it is found again.",
+    "app/src/main/java/com/turntouch/android/MainActivity.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ],
   "Forget this remote": [
     "app/src/main/java/com/turntouch/android/RemoteStatusBar.kt"
+  ],
+  "Forget {0}": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ],
   "Forward fold": [
     "app/src/main/java/com/turntouch/android/NativeScreens.kt"
@@ -499,11 +557,23 @@
   "Govee rejected command": [
     "app/src/main/java/com/turntouch/android/Integrations.kt"
   ],
+  "Group": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
   "Group ID": [
     "app/src/main/java/com/turntouch/android/MainActivity.kt"
   ],
   "Group ID (0 = all lights)": [
     "app/src/main/java/com/turntouch/android/MainActivity.kt"
+  ],
+  "Group name": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
+  "Groups": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ],
   "HELP": [
     "app/src/main/java/com/turntouch/android/SettingsScreen.kt"
@@ -579,6 +649,12 @@
   "IP address": [
     "app/src/main/java/com/turntouch/android/ConnectionScreen.kt"
   ],
+  "Immediate": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
+  ],
+  "Included in a selected group.": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
   "Invalid API key": [
     "Application-owned status or selector label; translated only at rendering, never in state comparisons."
   ],
@@ -639,13 +715,18 @@
     "catalog: Nanoleaf subtitle"
   ],
   "Lights": [
-    "app/src/main/java/com/turntouch/android/HomeAssistantOptions.kt"
+    "app/src/main/java/com/turntouch/android/HomeAssistantOptions.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ],
   "Lights and scenes": [
     "catalog: Hue subtitle"
   ],
   "Lights off": [
     "catalog: TTModeHueSceneLightsOff"
+  ],
+  "Lights: {0}": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ],
   "Like changing the lights, playing music, or turning up the volume": [
     "app/src/main/java/com/turntouch/android/RemotePairingScreen.kt"
@@ -656,9 +737,13 @@
   "Loading…": [
     "app/src/main/java/com/turntouch/android/BindingOptions.kt"
   ],
+  "Looking on your Wi-Fi network.": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
   "Lower brightness": [
     "catalog: TTModeHueLowerBrightness",
-    "catalog: TTModeNanoleafLowerBrightness"
+    "catalog: TTModeNanoleafLowerBrightness",
+    "catalog: TTModeTwinklyLowerBrightness"
   ],
   "Lower saturation": [
     "catalog: TTModeHueLowerSaturation"
@@ -668,6 +753,10 @@
   ],
   "Luminance": [
     "app/src/main/java/com/turntouch/android/BindingOptions.kt"
+  ],
+  "Make sure your Twinkly lights are plugged in and connected to the same Wi-Fi network as this Android device.": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ],
   "Make your Turn Touch remote control lights, music, and everyday actions.": [
     "Store short-description; maximum=80 characters"
@@ -716,6 +805,9 @@
     "app/src/main/java/com/turntouch/android/MainActivity.kt",
     "app/src/main/java/com/turntouch/android/RemoteStatusBar.kt"
   ],
+  "Name the group and choose its lights.": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
   "Name your remote": [
     "app/src/main/java/com/turntouch/android/MainActivity.kt",
     "app/src/main/java/com/turntouch/android/RemoteStatusBar.kt"
@@ -735,6 +827,12 @@
   "Nest requires a Google Device Access project and OAuth setup.": [
     "app/src/main/java/com/turntouch/android/Integrations.kt"
   ],
+  "New group": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
+  "New group...": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
   "NewsBlur": [
     "catalog: News title"
   ],
@@ -743,6 +841,9 @@
   ],
   "Next Song": [
     "catalog: TTModeAlarmNextSong"
+  ],
+  "Next effect": [
+    "catalog: TTModeTwinklyNextEffect"
   ],
   "Next site": [
     "catalog: TTModeNewsNextSite"
@@ -762,8 +863,24 @@
   "No Nanoleaf devices found": [
     "Application-owned status or selector label; translated only at rendering, never in state comparisons."
   ],
+  "No Twinkly lights found": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
+  ],
+  "No Twinkly lights yet. Open Twinkly options to find them.": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
+  ],
   "No effects available.": [
     "app/src/main/java/com/turntouch/android/BindingOptions.kt"
+  ],
+  "No effects found": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
+  "No effects found yet. Make sure your lights are on the network, then refresh.": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt",
+    "app/src/main/java/com/turntouch/android/Twinkly.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ],
   "No lights in the selected room.": [
     "app/src/main/java/com/turntouch/android/HueRandom.kt"
@@ -802,11 +919,24 @@
   "Not available on Android": [
     "app/src/main/java/com/turntouch/android/SettingsScreen.kt"
   ],
+  "Not responding": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
   "OK / Next": [
     "catalog: TTModeWebNext"
   ],
+  "Off": [
+    "Status of a light: switched off.",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
   "Offline demo": [
     "app/src/main/java/com/turntouch/android/OfflineDemo.kt"
+  ],
+  "On": [
+    "Status of a light: switched on (an adjective, not a preposition).",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ],
   "Open": [
     "app/src/main/java/com/turntouch/android/NativeScreens.kt"
@@ -852,6 +982,9 @@
   "Panel IP address": [
     "app/src/main/java/com/turntouch/android/MainActivity.kt"
   ],
+  "Partly on": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
   "Pastels": [
     "app/src/main/java/com/turntouch/android/BindingOptions.kt"
   ],
@@ -894,6 +1027,10 @@
     "catalog: TTModeSpotifyPlayPause",
     "catalog: TTModeVideoPause"
   ],
+  "Playlist": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt",
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
+  ],
   "Pose duration (seconds)": [
     "app/src/main/java/com/turntouch/android/MainActivity.kt"
   ],
@@ -928,6 +1065,9 @@
   "Previous": [
     "catalog: TTModeYogaPrevious"
   ],
+  "Previous effect": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
+  ],
   "Previous site": [
     "catalog: TTModeNewsPreviousSite"
   ],
@@ -960,7 +1100,8 @@
   ],
   "Raise brightness": [
     "catalog: TTModeHueRaiseBrightness",
-    "catalog: TTModeNanoleafRaiseBrightness"
+    "catalog: TTModeNanoleafRaiseBrightness",
+    "catalog: TTModeTwinklyRaiseBrightness"
   ],
   "Raise saturation": [
     "catalog: TTModeHueRaiseSaturation"
@@ -991,6 +1132,7 @@
     "app/src/main/java/com/turntouch/android/BindingOptions.kt"
   ],
   "Relax": [
+    "app/src/main/java/com/turntouch/android/OfflineDemo.kt",
     "app/src/main/java/com/turntouch/android/OfflineDemo.kt"
   ],
   "Remote buttons: {0} of 4 confirmed": [
@@ -1015,10 +1157,17 @@
     "app/src/main/java/com/turntouch/android/MainActivity.kt"
   ],
   "Rename": [
-    "app/src/main/java/com/turntouch/android/MainActivity.kt"
+    "app/src/main/java/com/turntouch/android/MainActivity.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
+  "Rename group": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ],
   "Rename remote": [
     "app/src/main/java/com/turntouch/android/RemoteStatusBar.kt"
+  ],
+  "Rename {0}": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ],
   "Request body": [
     "app/src/main/java/com/turntouch/android/MainActivity.kt"
@@ -1068,6 +1217,12 @@
   "Sample speaker: {0} · {1}%": [
     "app/src/main/java/com/turntouch/android/OfflineDemo.kt"
   ],
+  "Sample tree": [
+    "app/src/main/java/com/turntouch/android/OfflineDemo.kt"
+  ],
+  "Sample window": [
+    "app/src/main/java/com/turntouch/android/OfflineDemo.kt"
+  ],
   "Sample {0}": [
     "app/src/main/java/com/turntouch/android/OfflineDemo.kt"
   ],
@@ -1077,9 +1232,17 @@
   "Save": [
     "app/src/main/java/com/turntouch/android/ConnectionScreen.kt",
     "app/src/main/java/com/turntouch/android/MainActivity.kt",
-    "app/src/main/java/com/turntouch/android/RemoteStatusBar.kt"
+    "app/src/main/java/com/turntouch/android/RemoteStatusBar.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
+  "Saved effect": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
+  ],
+  "Saved effect {0}": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
   ],
   "Saved setup": [
+    "app/src/main/java/com/turntouch/android/SettingsScreen.kt",
     "app/src/main/java/com/turntouch/android/SettingsScreen.kt"
   ],
   "Scanning for remotes": [
@@ -1120,6 +1283,17 @@
   "Search again": [
     "app/src/main/java/com/turntouch/android/ConnectionScreen.kt"
   ],
+  "Search for Twinkly lights": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
+  "Search for new lights": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
+  "Searching for Twinkly lights...": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
   "Searching for remotes": [
     "app/src/main/java/com/turntouch/android/RemotePairingScreen.kt"
   ],
@@ -1139,6 +1313,7 @@
     "catalog: TTModeNestSetTemp"
   ],
   "Set up connection": [
+    "app/src/main/java/com/turntouch/android/SettingsScreen.kt",
     "app/src/main/java/com/turntouch/android/SettingsScreen.kt"
   ],
   "Set {0} in connection options first.": [
@@ -1190,7 +1365,9 @@
     "Application-owned status or selector label; translated only at rendering, never in state comparisons.",
     "app/src/main/java/com/turntouch/android/MainActivity.kt",
     "app/src/main/java/com/turntouch/android/MainActivity.kt",
-    "app/src/main/java/com/turntouch/android/MainActivity.kt"
+    "app/src/main/java/com/turntouch/android/MainActivity.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ],
   "Single tap actions": [
     "app/src/main/java/com/turntouch/android/MainActivity.kt"
@@ -1203,7 +1380,11 @@
   ],
   "Sleep": [
     "catalog: TTModeHueSleep",
-    "catalog: TTModeNanoleafSleep"
+    "catalog: TTModeNanoleafSleep",
+    "catalog: TTModeTwinklySleep"
+  ],
+  "Sleep fast": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
   ],
   "Smart lights and devices": [
     "catalog: Govee subtitle"
@@ -1216,6 +1397,9 @@
   ],
   "Snooze": [
     "catalog: TTModeAlarmSnooze"
+  ],
+  "Solid color": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
   ],
   "Sonos": [
     "catalog: Sonos title"
@@ -1241,10 +1425,14 @@
   "Stop alarm": [
     "catalog: TTModeAlarmStop"
   ],
+  "String lights and effects": [
+    "catalog: Twinkly subtitle"
+  ],
   "Strong": [
     "app/src/main/java/com/turntouch/android/BindingOptions.kt"
   ],
   "Sunset": [
+    "app/src/main/java/com/turntouch/android/OfflineDemo.kt",
     "app/src/main/java/com/turntouch/android/OfflineDemo.kt"
   ],
   "Switch flash": [
@@ -1305,6 +1493,15 @@
   "There are batch actions and double-tap actions, all configurable in this app": [
     "app/src/main/java/com/turntouch/android/RemotePairingScreen.kt"
   ],
+  "These lights are synced as a group in the Twinkly app, which manages its lights.": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
+  "These lights are synced as a group in the Twinkly app.": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
+  "These lights don't have that effect. Refresh effects in this button's options.": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
+  ],
   "This device does not expose the Turn Touch button service.": [
     "app/src/main/java/com/turntouch/android/BluetoothController.kt"
   ],
@@ -1326,7 +1523,8 @@
     "catalog: TTModeGoveeDeviceToggle"
   ],
   "Toggle on/off": [
-    "catalog: TTModeNanoleafToggle"
+    "catalog: TTModeNanoleafToggle",
+    "catalog: TTModeTwinklyToggle"
   ],
   "Toggle slides": [
     "catalog: TTModePresentationToggleSlides"
@@ -1338,7 +1536,8 @@
     "catalog: TTModeIftttTriggerAction"
   ],
   "Trigger effect": [
-    "catalog: TTModeNanoleafSceneCustom"
+    "catalog: TTModeNanoleafSceneCustom",
+    "catalog: TTModeTwinklyEffect"
   ],
   "TriggerScene": [
     "catalog: TTModeHomeKitTriggerScene"
@@ -1370,12 +1569,14 @@
   ],
   "Turn off": [
     "catalog: TTModeNanoleafTurnOff",
+    "catalog: TTModeTwinklyTurnOff",
     "catalog: TTModeWemoDeviceOff",
     "catalog: TTModeKasaDeviceOff",
     "catalog: TTModeGoveeDeviceOff"
   ],
   "Turn on": [
     "catalog: TTModeNanoleafTurnOn",
+    "catalog: TTModeTwinklyTurnOn",
     "catalog: TTModeWemoDeviceStart",
     "catalog: TTModeKasaDeviceOn",
     "catalog: TTModeGoveeDeviceOn"
@@ -1386,6 +1587,9 @@
   "Turn on Bluetooth to find your remotes.": [
     "app/src/main/java/com/turntouch/android/BluetoothController.kt",
     "app/src/main/java/com/turntouch/android/BluetoothController.kt"
+  ],
+  "Twinkly": [
+    "catalog: Twinkly title"
   ],
   "URL": [
     "app/src/main/java/com/turntouch/android/MainActivity.kt"
@@ -1558,7 +1762,14 @@
     "app/src/main/java/com/turntouch/android/MainActivity.kt"
   ],
   "{0} button options": [
-    "app/src/main/java/com/turntouch/android/BindingOptions.kt"
+    "app/src/main/java/com/turntouch/android/BindingOptions.kt",
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
+  ],
+  "{0} is not responding": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
+  ],
+  "{0} minutes": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
   ],
   "{0} now runs “{1}”.": [
     "app/src/main/java/com/turntouch/android/HomeAssistantOptions.kt"
@@ -1566,6 +1777,12 @@
   "{0} options": [
     "app/src/main/java/com/turntouch/android/ConnectionScreen.kt",
     "app/src/main/java/com/turntouch/android/MainActivity.kt"
+  ],
+  "{0} rejected the command": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
+  ],
+  "{0} seconds": [
+    "app/src/main/java/com/turntouch/android/Twinkly.kt"
   ],
   "{0} seconds remaining to pair": [
     "app/src/main/java/com/turntouch/android/RemotePairingScreen.kt"
@@ -1575,5 +1792,8 @@
   ],
   "{0} · {1} dBm{2}{3}": [
     "app/src/main/java/com/turntouch/android/MainActivity.kt"
+  ],
+  "{0}: sleep duration": [
+    "app/src/main/java/com/turntouch/android/TwinklyOptions.kt"
   ]
 }
