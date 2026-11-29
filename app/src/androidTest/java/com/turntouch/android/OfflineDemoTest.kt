@@ -64,7 +64,7 @@ class OfflineDemoTest {
         executor.nativeAction={error("A demo action must never open real native content")}
         assertTrue(demo.config("Custom").isEmpty())
         demo.saveConfig("Custom",mapOf("url" to "http://127.0.0.1:1"))
-        listOf("Custom","Hue","Nanoleaf","Govee","Sonos","Music","Camera","Web","AlarmClock","Kasa","Ifttt").forEach {mode->
+        listOf("Custom","Hue","Nanoleaf","Twinkly","Govee","Sonos","Music","Camera","Web","AlarmClock","Kasa","Ifttt").forEach {mode->
             val action=demo.catalog.mode(mode).actions.first()
             runBlocking {executor.run(Binding(mode,action.id))}
             assertEquals("Simulated: ${demo.catalog.mode(mode).title} · ${action.title}",session.result)
