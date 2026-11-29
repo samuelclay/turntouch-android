@@ -16,6 +16,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import java.net.URI
 
 @Composable fun ConnectionScreen(app: AppState,mode: String,onDone: ()->Unit) {
+    // Twinkly needs no pairing; the demo shows sample lights and sends nothing.
+    if(mode=="Twinkly") { TwinklyConnectionScreen(app,onDone); return }
     if(app.demo!=null) { DemoConnectionScreen(app,mode,onDone); return }
     if(mode=="HomeAssistant") {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp)) {

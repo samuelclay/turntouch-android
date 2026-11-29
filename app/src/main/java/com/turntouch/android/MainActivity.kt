@@ -229,10 +229,12 @@ fun diamondPoints(w: Float,h: Float,s: Float): List<List<Offset>> = listOf(
     val singleBatch=app.bindings(direction,Gesture.Single)
     val doubleBatch=app.bindings(direction,Gesture.Double)
     val pairedRandom=!app.twelve && singleBatch.firstOrNull()?.action=="TTModeHueRandom" && doubleBatch.firstOrNull()?.action=="TTModeHueRandom"
-    val editingGesture=if(pairedRandom)Gesture.Single else gesture
+    // A Twinkly effect or sleep button shows its single and double tap choices together, as on the Mac.
+    val pairedTwinkly=app.twinklyDoubleFollowsSingle(direction) && singleBatch.firstOrNull()?.action in Twinkly.pairedActions
+    val editingGesture=if(pairedRandom || pairedTwinkly)Gesture.Single else gesture
     val batch=app.bindings(direction,editingGesture)
     Column(Modifier.widthIn(max=700.dp).fillMaxWidth().padding(horizontal=24.dp)) {
-        if(!app.twelve && !pairedRandom)Row { listOf(Gesture.Single,Gesture.Double).forEach { g->TextButton(onClick={gesture=g;choosing=false},Modifier.weight(1f)) { Text(if(g==Gesture.Single)tr("Single tap") else tr("Double tap"),color=if(gesture==g)Blue else Color.Gray) } } }
+        if(!app.twelve && !pairedRandom && !pairedTwinkly)Row { listOf(Gesture.Single,Gesture.Double).forEach { g->TextButton(onClick={gesture=g;choosing=false},Modifier.weight(1f)) { Text(if(g==Gesture.Single)tr("Single tap") else tr("Double tap"),color=if(gesture==g)Blue else Color.Gray) } } }
         batch.forEachIndexed { i,b ->
             key(app.selected,app.twelve,direction,gesture,i,b.mode,b.action) {
                 Row(Modifier.fillMaxWidth().padding(vertical=8.dp),verticalAlignment=Alignment.CenterVertically) {
@@ -248,6 +250,7 @@ fun diamondPoints(w: Float,h: Float,s: Float): List<List<Offset>> = listOf(
                     app.save(direction,editingGesture,app.bindings(direction,editingGesture).mapIndexed { n,item->if(n==i)updated else item })
                 } else BindingOptions(app,b,
                     doubleBinding=if(pairedRandom)doubleBatch.getOrNull(i)?.takeIf {it.action=="TTModeHueRandom"} else null,
+                    pairedDouble=pairedTwinkly,
                     onDoubleChange={updated ->app.save(direction,Gesture.Double,app.bindings(direction,Gesture.Double).mapIndexed {n,item->if(n==i)updated else item})}
                 ) { updated ->
                     val current=app.bindings(direction,editingGesture)
@@ -325,7 +328,7 @@ fun connectionFields(mode: String): List<Pair<String,String>> = when(mode) {
     "Sonos","Bose","Wemo"->listOf("host" to tr("Device IP address (include port if needed)"))
     "Govee"->listOf("host" to tr("Device IP address (LAN Control)"),"key" to tr("Govee API key"),"device" to tr("Device address"),"model" to tr("Model"))
     "Ifttt"->listOf("key" to tr("Webhook key"))
-    "HomeKit","Nest"->emptyList()
+    "HomeKit","Nest","Twinkly"->emptyList() // Twinkly lights are found on the network and need no pairing.
     else->emptyList()
 }
 fun actionFields(mode: String): List<Pair<String,String>> = when(mode) {
@@ -335,6 +338,7 @@ fun actionFields(mode: String): List<Pair<String,String>> = when(mode) {
     "Nanoleaf"->listOf("scene" to tr("Effect name"))
     "Web","News","Presentation","Video"->listOf("url" to tr("Page or media URL"))
     "Yoga"->listOf("seconds" to tr("Pose duration (seconds)"))
+    "Twinkly"->emptyList()
     else->listOf("volume" to tr("Jump volume (0–100)"))
 }
 @Composable fun Fields(fields: List<Pair<String,String>>,values: MutableMap<String,String>) {

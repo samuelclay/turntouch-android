@@ -31,7 +31,8 @@ class Catalog(context: Context) {
     fun mode(id: String) = modes.first { it.id == id }
     fun action(b: Binding): ActionDefinition {
         val definition=mode(b.mode).actions.firstOrNull { it.id==b.action } ?: ActionDefinition(b.action,tr("Choose an action"),mode(b.mode).icon)
-        return if(b.mode=="HomeAssistant" && !b.options["name"].isNullOrBlank())definition.copy(sourceTitle=b.options.getValue("name"),translateTitle=false) else if(b.action=="TTModeNanoleafSceneCustom" && !b.options["scene"].isNullOrBlank())definition.copy(sourceTitle=b.options.getValue("scene"),translateTitle=false) else definition
+        return if(b.mode=="HomeAssistant" && !b.options["name"].isNullOrBlank())definition.copy(sourceTitle=b.options.getValue("name"),translateTitle=false) else if(b.action=="TTModeNanoleafSceneCustom" && !b.options["scene"].isNullOrBlank())definition.copy(sourceTitle=b.options.getValue("scene"),translateTitle=false)
+            else if(b.action=="TTModeTwinklyEffect")Twinkly.effectTitle(b.options,false)?.let { definition.copy(sourceTitle=it,translateTitle=false) } ?: definition else definition
     }
 }
 class AppState(val context: Context, val demo: DemoSession? = null) {
@@ -51,6 +52,19 @@ class AppState(val context: Context, val demo: DemoSession? = null) {
     val scope=CoroutineScope(SupervisorJob()+Dispatchers.Main.immediate)
     lateinit var bluetooth: BluetoothController
     lateinit var executor: ActionExecutor
+    var twinklyRevision by mutableIntStateOf(0); private set
+    /** Saved Twinkly lights and groups live in the Twinkly connection config, as JSON under "lights", "groups" and "groupNames". */
+    val twinkly by lazy {
+        val storage=object: Twinkly.Storage {
+            override fun load(key: String)=config("Twinkly")[key]
+            override fun save(key: String,value: String)=saveConfig("Twinkly",config("Twinkly")+(key to value))
+        }
+        val finder=demo?.let { session -> TwinklyFinder { session.twinklySamples } } ?: TwinklyDiscovery(context)
+        Twinkly(storage,finder=finder,offline=demo!=null).also { twinkly ->
+            if(demo!=null)twinkly.devices.forEach { it.simulate(if(it==twinkly.devices.last())"off" else "movie",70) }
+            twinkly.onChange={ scope.launch { twinklyRevision++ } }
+        }
+    }
     fun log(message: String) { scope.launch { status=message; events.add(0,message); if(events.size>100)events.removeAt(events.lastIndex); android.util.Log.i("TurnTouch",message) } }
     fun select(n: Int) { selected=n; prefs.edit().putInt("selected",n).apply() }
     fun changeButtonMode(value: Boolean) { twelve=value; select(0); prefs.edit().putBoolean("twelve",value).apply() }
@@ -71,6 +85,8 @@ class AppState(val context: Context, val demo: DemoSession? = null) {
             if(single.firstOrNull()?.action=="TTModeHueRandom")return single.map {binding ->
                 if(binding.action=="TTModeHueRandom")binding.copy(options=binding.options+HueRandomSettings.defaults(true)) else binding
             }
+            // As on the Mac, a Twinkly button's double tap is part of its action (second effect, sleep fast, bigger step).
+            if(single.firstOrNull()?.mode=="Twinkly")return single
         }
         val m=if(twelve) catalog.mode(listOf("Music","Hue","Wemo")[slot.coerceIn(0,2)]) else mode(slot)
         val action=m.defaults[direction.ordinal]
@@ -78,6 +94,8 @@ class AppState(val context: Context, val demo: DemoSession? = null) {
         val doubleAction=if(gesture==Gesture.Double && !twelve) when { action.endsWith("PlayPause") -> "TTMode${m.id}PreviousTrack"; action.endsWith("NextTrack") -> "TTMode${m.id}PreviousTrack"; else -> action } else action
         return withDefaults(listOf(Binding(m.id,doubleAction)))
     }
+    /** True when a double tap runs this button's Twinkly single-tap actions with their double-tap behavior. */
+    fun twinklyDoubleFollowsSingle(direction: Direction,slot: Int=selected): Boolean { revision; return !twelve && prefs.getString(key(slot,direction,Gesture.Double),null)==null && bindings(direction,Gesture.Single,slot).firstOrNull()?.mode=="Twinkly" }
     fun save(direction: Direction,gesture: Gesture,bindings: List<Binding>) { prefs.edit().putString(key(selected,direction,gesture),JSONArray(bindings.map { it.json() }).toString()).apply(); revision++ }
     fun config(mode: String): Map<String,String> { revision; if(mode=="HomeAssistant")return if(homeAssistant.connected)mapOf("host" to homeAssistant.server) else emptyMap(); demo?.let { return it.configs[mode].orEmpty() }; val j=JSONObject(secrets.get(mode) ?: "{}"); return j.keys().asSequence().associateWith { j.getString(it) } }
     fun saveConfig(mode: String, values: Map<String,String>) { demo?.let { it.configs[mode]=values; revision++; return }; secrets.put(mode,JSONObject(values).toString()); revision++ }
@@ -86,8 +104,9 @@ class AppState(val context: Context, val demo: DemoSession? = null) {
         if(!twelve && gesture==Gesture.Hold) { select(direction.ordinal); log(tr("Switched to {0}", mode().title)); return }
         val slot=if(twelve)gesture.ordinal else selected
         val batch=bindings(direction,if(twelve)Gesture.Single else gesture,slot)
+        val doubleTap=gesture==Gesture.Double && twinklyDoubleFollowsSingle(direction,slot)
         // Physical press/release owns the HUD highlight; delayed action execution must not flash it again.
-        scope.launch { for(binding in batch) executor.run(binding) }
+        scope.launch { for(binding in batch) executor.run(binding,doubleTap) }
     }
 }
 class TurnTouchApp: Application() {

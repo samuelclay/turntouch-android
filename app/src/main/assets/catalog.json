@@ -275,6 +275,61 @@
     ]
   },
   {
+    "id": "Twinkly",
+    "title": "Twinkly",
+    "subtitle": "String lights and effects",
+    "icon": "mode_twinkly",
+    "origin": "Mac",
+    "actions": [
+      {
+        "id": "TTModeTwinklyToggle",
+        "title": "Toggle on/off",
+        "icon": "nanoleaf_toggle"
+      },
+      {
+        "id": "TTModeTwinklyTurnOn",
+        "title": "Turn on",
+        "icon": "electrical_connected"
+      },
+      {
+        "id": "TTModeTwinklyTurnOff",
+        "title": "Turn off",
+        "icon": "electrical_disconnected"
+      },
+      {
+        "id": "TTModeTwinklyEffect",
+        "title": "Trigger effect",
+        "icon": "nanoleaf_scene"
+      },
+      {
+        "id": "TTModeTwinklyNextEffect",
+        "title": "Next effect",
+        "icon": "next"
+      },
+      {
+        "id": "TTModeTwinklyRaiseBrightness",
+        "title": "Raise brightness",
+        "icon": "nanoleaf_brightness_up"
+      },
+      {
+        "id": "TTModeTwinklyLowerBrightness",
+        "title": "Lower brightness",
+        "icon": "nanoleaf_brightness_down"
+      },
+      {
+        "id": "TTModeTwinklySleep",
+        "title": "Sleep",
+        "icon": "nanoleaf_sleep"
+      }
+    ],
+    "defaults": [
+      "TTModeTwinklyToggle",
+      "TTModeTwinklyRaiseBrightness",
+      "TTModeTwinklyLowerBrightness",
+      "TTModeTwinklySleep"
+    ]
+  },
+  {
     "id": "Wemo",
     "title": "Wemo",
     "subtitle": "Smart power meter and outlet",

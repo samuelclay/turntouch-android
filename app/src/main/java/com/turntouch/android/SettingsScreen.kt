@@ -94,13 +94,14 @@ private val SettingsMuted=Color(0xff808aa0)
                 }
             }
             SettingsSection(tr("APPS & CONNECTIONS")) {
-                val favorites=listOf("HomeAssistant","Hue","Nanoleaf","Govee","Sonos","Kasa")
+                val favorites=listOf("HomeAssistant","Hue","Nanoleaf","Twinkly","Govee","Sonos","Kasa")
                 val modes=if(showAllApps)app.catalog.modes.sortedBy { if(it.id in favorites)favorites.indexOf(it.id) else favorites.size+app.catalog.modes.indexOf(it) }
                     else favorites.mapNotNull { id->app.catalog.modes.firstOrNull { it.id==id } }
                 modes.forEachIndexed { index,mode ->
                     if(index>0)SettingsDivider()
                     val detail=when {
                         mode.id in listOf("HomeKit","Nest") -> tr("Not available on Android")
+                        mode.id=="Twinkly" -> if(app.twinkly.devices.isEmpty())tr("Set up connection") else tr("Saved setup")
                         app.config(mode.id).isNotEmpty() -> tr("Saved setup")
                         connectionFields(mode.id).isNotEmpty() -> tr("Set up connection")
                         else -> tr("App options")
