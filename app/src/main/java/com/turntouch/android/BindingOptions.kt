@@ -74,8 +74,9 @@ object LightingOptions {
 }
 
 /** Options stay in the button inspector; selecting or typing saves immediately. */
-@Composable fun BindingOptions(app: AppState, binding: Binding, doubleBinding: Binding?=null, onDoubleChange: (Binding)->Unit={}, onChange: (Binding) -> Unit) {
+@Composable fun BindingOptions(app: AppState, binding: Binding, doubleBinding: Binding?=null, onDoubleChange: (Binding)->Unit={}, pairedDouble: Boolean=false, onChange: (Binding) -> Unit) {
     fun update(key: String, value: String) = onChange(binding.copy(options = binding.options + (key to value)))
+    if (binding.mode == "Twinkly") { TwinklyBindingOptions(app, binding, pairedDouble, onChange); return }
     if (binding.mode == "Hue" || binding.mode == "Nanoleaf") {
         LightingBindingOptions(app, binding, onChange)
         if(binding.action=="TTModeHueRandom")HueRandomOptions(binding,doubleBinding,onChange,onDoubleChange)
@@ -146,9 +147,10 @@ object LightingOptions {
 }
 
 /** The selector expands in place and scrolls into view on smaller screens. */
-@Composable private fun InlineChoice(
+@Composable internal fun InlineChoice(
     label: String, choices: List<DeviceChoice>, selected: String?, loading: Boolean=false,
-    onRefresh: (() -> Unit)?=null, onSelect: (String) -> Unit
+    onRefresh: (() -> Unit)?=null, placeholder: String?=null, emptyText: String?=null, alignWithRefresh: Boolean=false,
+    labelWidth: Dp?=null, onSelect: (String) -> Unit
 ) {
     var expanded by remember(label) { mutableStateOf(false) }
     val bringIntoView=remember { BringIntoViewRequester() }
@@ -157,14 +159,14 @@ object LightingOptions {
     }
     Column(Modifier.fillMaxWidth().padding(vertical=6.dp)) {
         Row(verticalAlignment=Alignment.CenterVertically) {
-            Text(tr(label),Modifier.widthIn(min=54.dp,max=110.dp),fontFamily=Effra,fontSize=13.sp,color=Ink)
+            Text(tr(label),if(labelWidth!=null)Modifier.width(labelWidth) else Modifier.widthIn(min=54.dp,max=110.dp),fontFamily=Effra,fontSize=13.sp,color=Ink)
             Row(
                 Modifier.weight(1f).heightIn(min=44.dp).border(0.5.dp,Color(0xffc2cbce),RoundedCornerShape(5.dp))
                     .background(Color.White,RoundedCornerShape(5.dp)).clickable { expanded=!expanded }
                     .semantics { contentDescription=tr("{0} selector", tr(label)) }.padding(horizontal=12.dp,vertical=10.dp),
                 verticalAlignment=Alignment.CenterVertically
             ) {
-                Text(choices.firstOrNull { it.id==selected }?.name ?: selected?.takeIf { it.isNotBlank() } ?: when(label) { "Effect"->tr("Choose effect"); "Room"->tr("Choose room"); else->tr("Choose scene") },Modifier.weight(1f),fontFamily=Effra,fontSize=15.sp,color=Ink)
+                Text(choices.firstOrNull { it.id==selected }?.name ?: selected?.takeIf { it.isNotBlank() } ?: placeholder ?: when(label) { "Effect"->tr("Choose effect"); "Room"->tr("Choose room"); else->tr("Choose scene") },Modifier.weight(1f),fontFamily=Effra,fontSize=15.sp,color=Ink)
                 Text(if(expanded)"▴" else "▾",color=Ink)
             }
             if(onRefresh!=null) {
@@ -172,12 +174,12 @@ object LightingOptions {
                     if(loading)CircularProgressIndicator(Modifier.size(18.dp),strokeWidth=2.dp)
                     else Artwork("refresh",size=18.dp,tint=Blue)
                 }
-            }
+            } else if(alignWithRefresh) Spacer(Modifier.width(48.dp))
         }
         if(expanded) {
             Column(Modifier.fillMaxWidth().heightIn(max=216.dp).bringIntoViewRequester(bringIntoView)
                 .background(Color.White).verticalScroll(rememberScrollState())) {
-                if(choices.isEmpty())Text(if(loading)tr("Loading…") else when(label) { "Effect"->tr("No effects available."); "Room"->tr("No rooms available."); else->tr("No scenes available.") },Modifier.padding(12.dp))
+                if(choices.isEmpty())Text(if(loading)tr("Loading…") else emptyText ?: when(label) { "Effect"->tr("No effects available."); "Room"->tr("No rooms available."); else->tr("No scenes available.") },Modifier.padding(12.dp))
                 choices.forEach {choice ->
                     TextButton(onClick={onSelect(choice.id);expanded=false},modifier=Modifier.fillMaxWidth()) {
                         Text(choice.name,Modifier.weight(1f),fontFamily=Effra);if(choice.id==selected)Text("✓")

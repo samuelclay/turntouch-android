@@ -28,14 +28,23 @@ class DemoSession {
     var volume by mutableIntStateOf(40)
     var result by mutableStateOf(tr("Tap a remote button to try an action"))
     val colors=listOf(Color(0xfff4c66a),Color(0xffa88cf5),Color(0xff61ccca),Color(0xffef8db3))
-    init { listOf("Hue","Nanoleaf","Govee","Sonos").forEach { configs[it]=mapOf("token" to "offline-sample","group" to "0") } }
+    /** Sample string lights at documentation-only addresses (TEST-NET-1); the demo never sends to them. */
+    val twinklySamples=listOf(TwinklyFound("demo:1","192.0.2.10",tr("Sample tree"),null,250),TwinklyFound("demo:2","192.0.2.11",tr("Sample window"),null,100))
+    init {
+        listOf("Hue","Nanoleaf","Govee","Sonos").forEach { configs[it]=mapOf("token" to "offline-sample","group" to "0") }
+        val effects=listOf(TwinklyEffect("movie:relax",tr("Relax"),0),TwinklyEffect("movie:sunset",tr("Sunset"),1),TwinklyEffect("playlist",""))+(0 until 5).map { TwinklyEffect("effect:$it","") }
+        configs["Twinkly"]=mapOf("lights" to org.json.JSONArray(twinklySamples.mapIndexed { i,light ->
+            org.json.JSONObject().put("id",light.id).put("ip",light.ip).put("name",light.name).put("leds",light.leds).put("group","twinkly:demo")
+                .put("effects",org.json.JSONArray((if(i==0)effects else effects.drop(1)).map { it.json() }))
+        }).toString())
+    }
     fun choices(mode: String)=LightingChoices(
         rooms=if(mode=="Hue")listOf(DeviceChoice("0",tr("All rooms")),DeviceChoice("1",tr("Sample living room"))) else emptyList(),
         scenes=listOf(DeviceChoice("relax",tr("Relax")),DeviceChoice("focus",tr("Focus")),DeviceChoice("sunset",tr("Sunset"))))
     fun run(binding: Binding,app: AppState) {
         val action=binding.action.removePrefix("TTMode${binding.mode}")
         when {
-            binding.mode in listOf("Hue","Nanoleaf","Govee","Wemo","Kasa") -> when {
+            binding.mode in listOf("Hue","Nanoleaf","Twinkly","Govee","Wemo","Kasa") -> when {
                 action.contains("Toggle") -> lightOn=!lightOn
                 action.endsWith("Off") || action=="Sleep" -> lightOn=false
                 (action.contains("BrightnessUp") || action.contains("RaiseBrightness")) -> {lightOn=true;brightness=(brightness+10).coerceAtMost(100)}

@@ -44,9 +44,10 @@ class ActionExecutor(private val app: AppState) {
     private val klap=mutableMapOf<String,Klap>()
     private val sceneCycles=mutableMapOf<String,Int>()
     var nativeAction: ((Binding)->Unit)?=null
-    suspend fun run(binding: Binding) {
+    /** [doubleTap] runs the double-tap behavior of an action that has one (Twinkly's second effect, sleep fast). */
+    suspend fun run(binding: Binding,doubleTap: Boolean=false) {
         app.demo?.let { it.run(binding,app); return }
-        val title=app.catalog.action(binding).title
+        val title=(if(doubleTap && binding.mode=="Twinkly")Twinkly.doubleTitle(binding) else null) ?: app.catalog.action(binding).title
         try {
             val config=app.config(binding.mode)+binding.options
             val action=binding.action.removePrefix("TTMode${binding.mode}")
@@ -55,6 +56,7 @@ class ActionExecutor(private val app: AppState) {
                 "Phone","Music","Spotify","Airfoil" -> media(action,config)
                 "Camera","Yoga","Web","News","Presentation","Video" -> { val handler=nativeAction ?: error(tr("Open Turn Touch to use {0}.", binding.mode)); handler(binding) }
                 "AlarmClock" -> alarm(action)
+                "Twinkly" -> withContext(Dispatchers.IO) { app.twinkly.run(action,config,doubleTap) }
                 else -> withContext(Dispatchers.IO) { network(binding.mode,action,config) }
             }
             app.log(title)

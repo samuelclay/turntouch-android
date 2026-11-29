@@ -20,7 +20,7 @@ def literal(body, fallback=''):
     m=re.search(r'return (?:TTText\()?@?"([^"\\]*)"',body)
     return m.group(1) if m else fallback
 catalog=[]
-for key in ['Phone','Camera','Music','Hue','Nanoleaf','Wemo','Kasa','Govee','Sonos','Bose','Yoga','Custom','Ifttt','HomeAssistant','HomeKit','Spotify','AlarmClock','Airfoil','Video','News','Web','Presentation','Nest']:
+for key in ['Phone','Camera','Music','Hue','Nanoleaf','Twinkly','Wemo','Kasa','Govee','Sonos','Bose','Yoga','Custom','Ifttt','HomeAssistant','HomeKit','Spotify','AlarmClock','Airfoil','Video','News','Web','Presentation','Nest']:
     paths=list((ios/'Modes').glob('*/TTMode'+key+'.swift'))
     if paths and key!='AlarmClock':
         text=paths[0].read_text(); body=lambda n:swiftbody(text,n)
@@ -37,8 +37,10 @@ for key in ['Phone','Camera','Music','Hue','Nanoleaf','Wemo','Kasa','Govee','Son
     for aid in ids:
         actions.append(dict(id=aid,title=literal(body('title'+aid),aid.replace('TTMode'+key,'')),icon=resource(literal(body('image'+aid),'mode_'+key.lower()))))
     for action in actions:
-        if action['id']=='TTModeNanoleafSceneCustom': action['title']='Trigger effect'
+        if action['id'] in ('TTModeNanoleafSceneCustom','TTModeTwinklyEffect'): action['title']='Trigger effect'
         if action['id']=='TTModeHueSceneCustom': action['title']='Custom scene'
-    catalog.append(dict(id=key,title=literal(body('title'),key),subtitle=literal(body('subtitle')),icon=resource(literal(body('imageName'),'mode_'+key.lower())),origin=origin,actions=actions,defaults=[literal(body('default'+d),ids[0] if ids else '') for d in ['North','East','West','South']]))
+    # Twinkly exists only on the Mac, whose modes describe themselves in +description.
+    subtitle=literal(body('subtitle')) or (literal(body('description')) if key=='Twinkly' else '')
+    catalog.append(dict(id=key,title=literal(body('title'),key),subtitle=subtitle,icon=resource(literal(body('imageName'),'mode_'+key.lower())),origin=origin,actions=actions,defaults=[literal(body('default'+d),ids[0] if ids else '') for d in ['North','East','West','South']]))
 (root/'app/src/main/assets/catalog.json').write_text(json.dumps(catalog,indent=2))
 print('\n'.join(f"{m['id']}: {len(m['actions'])} actions ({m['origin']})" for m in catalog))
