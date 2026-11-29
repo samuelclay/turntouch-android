@@ -11,7 +11,7 @@ val releaseSigning = Properties().apply {
 android {
     namespace = "com.turntouch.android"
     compileSdk = 36
-    defaultConfig { applicationId = "com.turntouch.android"; minSdk = 26; targetSdk = 36; versionCode = 3; versionName = "1.2"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
+    defaultConfig { applicationId = "com.turntouch.android"; minSdk = 26; targetSdk = 36; versionCode = 4; versionName = "1.3"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
     signingConfigs {
         if (releaseSigningFile.isFile) create("upload") {
             storeFile = file(releaseSigning.getProperty("storeFile"))
