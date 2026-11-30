@@ -1,20 +1,26 @@
 {
-  "version": "1.2",
-  "version_code": 3,
+  "version": "1.3",
+  "version_code": 4,
   "status": "Changes in review",
   "quick_checks": "Running at submission; automatically sent for review when checks pass",
-  "submitted_at": "2026-10-25T05:41:13.507625+00:00",
-  "source_commit": "b48242b99d31c9c634d4d0464abc7707d99f6048",
+  "submitted_at": "2026-11-30T02:16:46.103788+00:00",
+  "source_commit": "1c8a039",
   "release_policy": "Full production rollout after approval; managed publishing off",
   "languages": 21,
+  "release_notes": "store/release-1.3/release-notes.xml (21 of 21 languages)",
   "localized_screenshots": "Existing 21-language listing assets retained",
-  "aab_sha256": "4cdb9fb7fc8fbbf4e9770716a7e1354ed11f42fbd3921c88828e60e3e811c939",
+  "aab_sha256": "6f3a99c62438bc299a78ae8bde872689cea0c2dc5059cb2f90bd648f3d1e70b5",
+  "aab_bytes": 12738694,
+  "warnings": "No deobfuscation file; no native debug symbols (optional, as in earlier releases)",
   "validation": {
-    "unit_tests": 23,
+    "unit_tests": 52,
+    "twinkly_unit_tests": 29,
     "lint_errors": 0,
     "signature_verified": true,
+    "upload_certificate_sha256": "b28611a43a9dad40efb8721a6d0ca26876cb44a764abc319433f7f11dbd9cb34",
     "zip_alignment_16kb": true,
+    "devices_no_longer_supported": 0,
     "ci": "Android and Localization passed"
   },
-  "url": "https://play.google.com/console/u/1/developers/6280481402178293168/app/4974725381826331297/publishing"
+  "url": "https://play.google.com/console/u/2/developers/6280481402178293168/app/4974725381826331297/publishing"
 }
